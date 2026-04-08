@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loop Control Structures in C</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --panel:#121933;
+      --panel-2:#182247;
+      --text:#e9eefc;
+      --muted:#b9c2e2;
+      --accent:#7cc4ff;
+      --line:#2b376d;
+      --code:#0d1328;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:linear-gradient(180deg,#0b1020 0%,#0f1730 100%);
+      color:var(--text);
+      line-height:1.65;
+    }
+    .wrap{
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:280px 1fr;
+      gap:24px;
+      padding:24px;
+    }
+    .sidebar{
+      position:sticky;
+      top:20px;
+      align-self:start;
+      background:rgba(18,25,51,.92);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:20px;
+      backdrop-filter: blur(8px);
+    }
+    .sidebar h2{
+      margin:0 0 12px;
+      font-size:1.1rem;
+      color:var(--accent);
+    }
+    .sidebar a{
+      display:block;
+      color:var(--muted);
+      text-decoration:none;
+      padding:8px 0;
+      border-bottom:1px solid rgba(255,255,255,.05);
+      font-size:.95rem;
+    }
+    .sidebar a:hover{color:var(--text)}
+    .content{
+      min-width:0;
+    }
+    .hero, section{
+      background:rgba(18,25,51,.9);
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:28px;
+      margin-bottom:20px;
+    }
+    .hero h1{
+      margin:0 0 12px;
+      font-size:2rem;
+      line-height:1.2;
+    }
+    .hero p{
+      margin:8px 0;
+      color:var(--muted);
+      font-size:1.02rem;
+    }
+    .badge{
+      display:inline-block;
+      background:var(--panel-2);
+      border:1px solid var(--line);
+      color:var(--accent);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.85rem;
+      margin-bottom:12px;
+    }
+    h2{
+      margin-top:0;
+      color:var(--accent);
+      font-size:1.45rem;
+    }
+    h3{
+      margin-top:24px;
+      margin-bottom:8px;
+      color:#d7e4ff;
+      font-size:1.12rem;
+    }
+    p, li, td, th{font-size:1rem}
+    ul{padding-left:20px}
+    pre{
+      background:var(--code);
+      color:#f3f6ff;
+      padding:16px;
+      border-radius:12px;
+      overflow:auto;
+      border:1px solid var(--line);
+      white-space:pre-wrap;
+    }
+    code{font-family:"Courier New", monospace}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:12px;
+      border:1px solid var(--line);
+      overflow:hidden;
+      border-radius:12px;
+    }
+    th, td{
+      border:1px solid var(--line);
+      padding:12px 14px;
+      vertical-align:top;
+    }
+    th{
+      background:var(--panel-2);
+      text-align:left;
+      color:#f4f7ff;
+    }
+    .footer{
+      color:var(--muted);
+      text-align:center;
+      padding:10px 0 30px;
+      font-size:.92rem;
+    }
+    .note{
+      background:#101831;
+      border-left:4px solid var(--accent);
+      padding:14px 16px;
+      border-radius:10px;
+      color:var(--muted);
+      margin:12px 0;
+    }
+    @media (max-width: 900px){
+      .wrap{grid-template-columns:1fr}
+      .sidebar{position:relative; top:0}
+      .hero h1{font-size:1.65rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <aside class="sidebar">
+      <h2>Contents</h2>
+      <a href="#overview">Overview</a>
+      <a href="#loop-types">Types of Loops</a>
+      <a href="#while-do-while">While vs Do-While</a>
+      <a href="#fibonacci">Fibonacci Programs</a>
+      <a href="#jump-statements">Jump Statements</a>
+      <a href="#break-continue-exit">Break, Continue, Exit</a>
+      <a href="#examples">Worked Examples</a>
+      <a href="#switch">Switch as Alternative to if</a>
+    </aside>
+
+    <main class="content">
+      <section class="hero" id="overview">
+        <div class="badge">Static Webpage Version</div>
+        <h1>Loop Control Structures in C</h1>
+        <p>This page is a clean HTML version of the uploaded PDF content on loop control structures in C programming.</p>
+        <p>It covers looping concepts, <code>while</code>, <code>do...while</code>, <code>for</code>, unconditional control statements, and worked C programming examples.</p>
+      </section>
+
+      <section id="loop-types">
+        <h2>1. What is Looping?</h2>
+        <p>Looping directs a program to perform a set of operations again and again until a specified condition is achieved. That condition determines when the loop terminates.</p>
+        <p>C provides three main looping statements:</p>
+        <ul>
+          <li><strong>while loop</strong></li>
+          <li><strong>do...while loop</strong></li>
+          <li><strong>for loop</strong></li>
+        </ul>
+
+        <h3>While Loop</h3>
+        <p>The <code>while</code> loop checks the condition first. If the condition is true, the statements inside the loop are executed. Otherwise, they are skipped.</p>
+        <pre><code>while (condition)
+{
+    statement1;
+    statement2;
+    ...
+}</code></pre>
+
+        <h3>Do-While Loop</h3>
+        <p>The <code>do...while</code> loop executes the block at least once, then checks the condition at the end of the loop.</p>
+        <pre><code>do
+{
+    statement1;
+    statement2;
+    ...
+}
+while (condition);</code></pre>
+
+        <h3>For Loop</h3>
+        <p>The <code>for</code> loop is used when the number of repetitions is known or controlled by a counter.</p>
+        <pre><code>for (initial condition; test condition; incrementer or decrementer)
+{
+    statement1;
+    statement2;
+}</code></pre>
+
+        <div class="note">
+          A <code>for</code> loop usually specifies three things: the initial value, the test condition, and how the loop variable changes after each iteration.
+        </div>
+      </section>
+
+      <section id="while-do-while">
+        <h2>2. Difference Between While and Do-While</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>while</th>
+              <th>do-while</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Condition is evaluated at the beginning of the loop.</td>
+              <td>Condition is evaluated at the end of the loop.</td>
+            </tr>
+            <tr>
+              <td>The loop body may execute zero times.</td>
+              <td>The loop body executes at least once.</td>
+            </tr>
+            <tr>
+              <td>Entry into the loop depends on the condition being true.</td>
+              <td>Execution starts first, then the condition is checked.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Minimum Number of Iterations</h3>
+        <ul>
+          <li><strong>while loop:</strong> 0 iterations</li>
+          <li><strong>do-while loop:</strong> 1 iteration</li>
+        </ul>
+      </section>
+
+      <section id="fibonacci">
+        <h2>3. Fibonacci Programs</h2>
+
+        <h3>Generate Fibonacci Sequence up to 100</h3>
+        <pre><code>/* To print Fibonacci series upto 100 */
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+main()
+{
+    int a = 0;
+    int e = 1;
+    int b = 1;
+    int n, c = 1;
+    clrscr();
+    printf("The Fibonacci series upto 100 is:\n");
+    printf("%d", a);
+
+    do
+    {
+        printf("%5d", b);
+        b = e + a;
+        a = e;
+        e = b;
+        c = c + 1;
+    }
+    while (b &lt;= 100);
+
+    printf("\n\nPress any key to exit...\n");
+    getch();
+    return;
+}</code></pre>
+
+        <h3>Output</h3>
+        <pre><code>The Fibonacci series upto 100 is:
+0 1 1 2 3 5 8 13 21 34 55 89
+
+Press any key to exit...</code></pre>
+
+        <h3>Print the First n Fibonacci Numbers</h3>
+        <pre><code>/* To print Fibonacci series */
+#include &lt;stdio.h&gt;
+
+main()
+{
+    long int a = 0;
+    long int e = 1;
+    long int b = 1;
+    int n, c = 1;
+
+    printf("How many numbers you want in the Fibonacci series ? ");
+    scanf("%d", &amp;n);
+    printf("%d\n", n);
+
+    do
+    {
+        printf("%d\n", b);
+        b = e + a;
+        a = e;
+        e = b;
+        c = c + 1;
+    }
+    while (n &gt;= c);
+}</code></pre>
+      </section>
+
+      <section id="jump-statements">
+        <h2>4. Unconditional Control Statements in C</h2>
+        <p>Unconditional control statements transfer control without checking a condition first.</p>
+        <ul>
+          <li><code>break</code></li>
+          <li><code>continue</code></li>
+          <li><code>goto</code></li>
+          <li><code>exit()</code></li>
+          <li><code>return</code></li>
+        </ul>
+
+        <h3>goto Statement</h3>
+        <p>The <code>goto</code> statement transfers control directly to a labeled statement elsewhere in the program.</p>
+        <pre><code>goto label;</code></pre>
+        <pre><code>...
+goto display;
+...
+display:
+...</code></pre>
+
+        <div class="note">
+          The source material notes that <code>goto</code> should generally be avoided because structured C programs are expected to be orderly and sequential.
+        </div>
+      </section>
+
+      <section id="break-continue-exit">
+        <h2>5. Break, Continue, Exit, and Return</h2>
+
+        <h3>break</h3>
+        <p><code>break</code> immediately terminates the innermost loop or exits a <code>switch</code> block.</p>
+        <pre><code>break;</code></pre>
+
+        <h3>continue</h3>
+        <p><code>continue</code> skips the remaining statements in the current iteration and transfers control to the beginning of the loop.</p>
+        <pre><code>continue;</code></pre>
+
+        <h3>exit()</h3>
+        <p><code>exit()</code> terminates the entire program. A value of <code>0</code> usually indicates normal termination.</p>
+        <pre><code>if (n &lt; 0)
+{
+    printf("Factorial is not available for negative numbers");
+    exit(0);
+}</code></pre>
+
+        <h3>return</h3>
+        <p><code>return</code> terminates a function and optionally sends a value back to the caller.</p>
+        <pre><code>return;
+return(expression);</code></pre>
+
+        <h3>Break vs Continue</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>break</th>
+              <th>continue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Terminates the execution of a loop or block.</td>
+              <td>Transfers control to the beginning of the loop.</td>
+            </tr>
+            <tr>
+              <td>Stops repetition of the loop.</td>
+              <td>Skips the rest of the current iteration only.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Break vs exit()</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>break</th>
+              <th>exit()</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Terminates only the current loop or switch block.</td>
+              <td>Terminates the whole C program.</td>
+            </tr>
+            <tr>
+              <td>Used as a statement: <code>break;</code></td>
+              <td>Called as a function: <code>exit(0);</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="examples">
+        <h2>6. Worked Examples</h2>
+
+        <h3>Sum of Digits of a 5-Digit Number</h3>
+        <pre><code>/* Sum of digits of a 5 digit number */
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+main()
+{
+    int num, a, n;
+    int sum = 0;
+    clrscr();
+    printf("\nEnter a 5-digit number ");
+    scanf("%d", &amp;num);
+
+    a = num % 10;
+    n = num / 10;
+    sum = sum + a;
+
+    while (n != 0)
+    {
+        a = n % 10;
+        n = n / 10;
+        sum = sum + a;
+    }
+
+    printf("\nThe sum of the 5 digits of %d is %d", num, sum);
+    printf("\n\n\nPress any key to exit...");
+    getch();
+    return;
+}</code></pre>
+
+        <h3>Print the First n Prime Numbers Using while Loop</h3>
+        <pre><code>/* Generate first n prime numbers */
+#include &lt;stdio.h&gt;
+#include &lt;math.h&gt;
+
+main()
+{
+    int n, num, d, t, count;
+    printf("How many primes are required? ");
+    scanf("%d", &amp;n);
+    printf("%d\n", n);
+    printf("First %d primes are:\n");
+    printf("%5d", 2);
+
+    count = 1;
+    num = 3;
+
+    while (count &lt; n)
+    {
+        t = sqrt(num);
+        d = 2;
+
+        while (d &lt;= t)
+        {
+            if (num % d == 0)
+                break;
+            d++;
+        }
+
+        if (d &gt; t)
+        {
+            printf("%5d", num);
+            count++;
+        }
+
+        num += 2;
+    }
+}</code></pre>
+
+        <h3>Accept a Number and Print the Sum of Its Digits</h3>
+        <pre><code>/* Accept a number and sum up the digit */
+#include &lt;stdio.h&gt;
+
+main()
+{
+    int n, rem, quo, sum = 0;
+    printf("Enter an integer number:\n");
+    scanf("%d", &amp;n);
+
+    while (n &gt; 0)
+    {
+        rem = n % 10;
+        quo = n / 10;
+        sum = sum + rem;
+        n = quo;
+    }
+
+    printf("The sum of digits which you entered is = %d", sum);
+}</code></pre>
+      </section>
+
+      <section id="switch">
+        <h2>7. Switch as an Alternative to Multiple if Statements</h2>
+        <p>A <code>switch</code> statement can be used as an alternative to multiple <code>if</code> or nested <code>if</code> statements.</p>
+
+        <h3>Using if-else</h3>
+        <pre><code>if (n == 1)
+    y = 1 + x;
+else if (n == 2)
+    y = 1 + x / n;
+else if (n == 3)
+    y = 1 + pow(x, n);
+else
+    y = 1 + n * x;</code></pre>
+
+        <h3>Using switch</h3>
+        <pre><code>switch (n)
+{
+    case 1: y = 1 + x;
+            break;
+    case 2: y = 1 + x / n;
+            break;
+    case 3: y = 1 + pow(x, n);
+            break;
+    default: y = 1 + n * x;
+             break;
+}</code></pre>
+      </section>
+
+      <div class="footer">
+        Converted from the original PDF into a single static HTML page.
+      </div>
+    </main>
+  </div>
+</body>
+</html>
